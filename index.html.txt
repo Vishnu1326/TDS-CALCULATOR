@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TDS Calculator</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 420px; margin: 40px auto; padding: 20px; }
+    h1 { font-size: 24px; }
+    label { display: block; margin-top: 14px; font-weight: bold; }
+    input[type="number"] { width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box; }
+    .radio-group { margin-top: 6px; }
+    button { margin-top: 18px; width: 100%; padding: 10px; background: #1a73e8; color: white; border: none; border-radius: 4px; font-size: 16px; cursor: pointer; }
+    #result { margin-top: 20px; padding: 12px; background: #f1f3f4; border-radius: 4px; display: none; }
+    #result p { margin: 6px 0; }
+  </style>
+</head>
+<body>
+  <h1>TDS Calculator</h1>
+  <p>To find TDS and final amount to pay</p>
+
+  <label for="tds">TDS %</label>
+  <input type="number" id="tds" value="10" min="0" step="1">
+
+  <label for="amount">Enter the Basic amount</label>
+  <input type="number" id="amount" value="0" min="0" step="1">
+
+  <label>Is 18% GST applicable?</label>
+  <div class="radio-group">
+    <input type="radio" id="gstNo" name="gst" value="no" checked> <label for="gstNo" style="display:inline;font-weight:normal;">No</label>
+    &nbsp;&nbsp;
+    <input type="radio" id="gstYes" name="gst" value="yes"> <label for="gstYes" style="display:inline;font-weight:normal;">Yes</label>
+  </div>
+
+  <button onclick="calculate()">Calculate</button>
+
+  <div id="result"></div>
+
+  <script>
+    function roundHalfUp(n) {
+      return Math.floor(n + 0.5);
+    }
+
+    function calculate() {
+      const a = Number(document.getElementById('tds').value);
+      const b = Number(document.getElementById('amount').value);
+      const hasGst = document.getElementById('gstYes').checked;
+
+      let c, gstLine;
+      if (hasGst) {
+        const gst = roundHalfUp(b * 0.18);
+        c = b + gst;
+        gstLine = `<p><strong>Net amount (with 18% GST):</strong> Rs. ${c}</p>`;
+      } else {
+        c = b;
+        gstLine = `<p><strong>Net amount (without GST):</strong> Rs. ${c}</p>`;
+      }
+
+      const d = b * (a / 100);
+      const e = roundHalfUp(d);
+      const f = c - e;
+
+      const res = document.getElementById('result');
+      res.innerHTML = gstLine +
+        `<p><strong>Amount of TDS @ ${a}%:</strong> Rs. ${e}</p>` +
+        `<p><strong>Amount to pay:</strong> Rs. ${f}</p>`;
+      res.style.display = 'block';
+    }
+  </script>
+</body>
+</html>
